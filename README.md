@@ -5,14 +5,14 @@ Minimal Quick Look preview for Markdown on macOS. Select a `.md` file in Finder 
 - GitHub-flavoured Markdown: tables, task lists, fenced code, strikethrough
 - Follows system light/dark mode
 - YAML front matter is hidden
-- No web view, no network, no footer
+- Works offline
 
 ## Install
 
 Requires macOS 13+ and Command Line Tools (`xcode-select --install`).
 
 ```bash
-git clone <this repo>
+git clone https://github.com/mariukha/MDLook.git
 cd MDLook
 ./install.sh
 ```
@@ -29,4 +29,8 @@ rm -rf /Applications/MDLook.app && qlmanage -r
 
 The look lives in `Preview/style.css`. Rerun `./install.sh` after editing it.
 
-Markdown is parsed with [marked](https://github.com/markedjs/marked) (MIT, see `Preview/marked-LICENSE.txt`).
+To build without installing, run `./install.sh --build-only`; the app lands in `build/`.
+
+## Licence
+
+MIT. Markdown is parsed with [marked](https://github.com/markedjs/marked), also MIT (see `Preview/marked-LICENSE.txt`).

@@ -101,6 +101,11 @@ echo "Signing (ad hoc)..."
 codesign -f -s - --entitlements build/sandbox.entitlements "$APPEX"
 codesign -f -s - --entitlements build/sandbox.entitlements "$APP"
 
+if [ "${1:-}" = "--build-only" ]; then
+  echo "Built $APP"
+  exit 0
+fi
+
 echo "Installing to /Applications..."
 rm -rf /Applications/MDLook.app
 cp -R "$APP" /Applications/

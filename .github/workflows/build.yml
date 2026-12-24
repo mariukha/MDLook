@@ -1,0 +1,9 @@
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./install.sh --build-only
+      - run: codesign --verify --strict build/MDLook.app
